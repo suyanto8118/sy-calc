@@ -1,0 +1,8 @@
+{
+  "name": "Kalkulator Tonase & Painting",
+  "short_name": "Tonase & Cat",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f1f5f9",
+  "theme_color": "#1e40af"
+}
