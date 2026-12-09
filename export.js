@@ -125,3 +125,5 @@ function exportCSV() {
 muatInfoProyek();
 ubahKategori();
 simpanDanRender();
+
+document.body.insertAdjacentHTML('beforeend', '<div style="text-align:center; font-size:11px; color:#64748b; margin-top:16px;">Kalkulator Tonase &amp; Painting &bull; <b>Versi 1.0.0</b></div>');
