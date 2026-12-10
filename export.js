@@ -83,63 +83,13 @@ function simpanDanRender() {
 }
 
 function exportCSV() {
-  if (daftarRekap.length === 0) {
-    alert('Daftar rekap masih kosong.');
-    return;
+  if (typeof exportExcelCakep === 'function') {
+    exportExcelCakep();
   }
-
-  const proyek = document.getElementById('info-proyek').value.trim() || 'Tanpa Nama Proyek';
-  const dwg = document.getElementById('info-dwg').value.trim() || '-';
-  const pic = document.getElementById('info-pic').value.trim() || '-';
-  const tgl = new Date().toLocaleDateString('id-ID');
-
-  let csv = `NAMA PROYEK,"${proyek}"\n`;
-  csv += `NO. DRAWING / SPOOL,"${dwg}"\n`;
-  csv += `ESTIMATOR / PIC,"${pic}",TANGGAL,"${tgl}"\n\n`;
-
-  csv += 'No,Deskripsi Material,Volume / Qty,Berat (KG),Luas Painting (M2)\n';
-  let sumKg = 0, sumM2 = 0;
-
-  daftarRekap.forEach((item, i) => {
-    sumKg += item.beratKg;
-    sumM2 += item.luasM2;
-    csv += `${i + 1},"${item.deskripsi}","${item.volTeks}",${item.beratKg.toFixed(2)},${item.luasM2.toFixed(3)}\n`;
-  });
-  csv += `,,TOTAL MATERIAL,${sumKg.toFixed(2)},${sumM2.toFixed(3)}\n\n`;
-
-  const cat = hitungCat();
-  const d1 = document.getElementById('dft-1').value, vs1 = document.getElementById('vs-1').value, l1 = document.getElementById('loss-1').value, t1 = document.getElementById('thin-1').value;
-  const d2 = document.getElementById('dft-2').value, vs2 = document.getElementById('vs-2').value, l2 = document.getElementById('loss-2').value, t2 = document.getElementById('thin-2').value;
-  const d3 = document.getElementById('dft-3').value, vs3 = document.getElementById('vs-3').value, l3 = document.getElementById('loss-3').value, t3 = document.getElementById('thin-3').value;
-
-  csv += `KONSUMSI PAINTING & THINNER,Spesifikasi Teknis,Luas (M2),Cat (Liter),Order (${cat.satuanKemasan} ${cat.ukKemasan}L),Thinner (Liter)\n`;
-  csv += `1st Coat - Primer,"DFT ${d1}um | VS ${vs1}% | Loss ${l1}% | Thin ${t1}%",${sumM2.toFixed(3)},${cat.c1.liter.toFixed(2)},${cat.c1.kemasan},${cat.c1.thinner.toFixed(2)}\n`;
-  csv += `2nd Coat - Intermediate,"DFT ${d2}um | VS ${vs2}% | Loss ${l2}% | Thin ${t2}%",${sumM2.toFixed(3)},${cat.c2.liter.toFixed(2)},${cat.c2.kemasan},${cat.c2.thinner.toFixed(2)}\n`;
-  csv += `3rd Coat - Topcoat,"DFT ${d3}um | VS ${vs3}% | Loss ${l3}% | Thin ${t3}%",${sumM2.toFixed(3)},${cat.c3.liter.toFixed(2)},${cat.c3.kemasan},${cat.c3.thinner.toFixed(2)}\n`;
-  csv += `,,TOTAL KEBUTUHAN,${cat.totLit.toFixed(2)},,${cat.totThin.toFixed(2)}\n\n`;
-
-  if (typeof hitungManpower === 'function') {
-    const mp = hitungManpower();
-    const labelPrep = mp.prepJenis === 'blast' ? 'Sandblasting Sa 2.5' : 'Power Tool St 2/St 3';
-    csv += `PRA-PAINTING & PERSONIL,Parameter Kerja,Consumable / Normal,Personil + Cuaca (${mp.cuacaPct}%),Target Hari Cerah (${mp.hariCerahEfektif.toFixed(1)} Hari)\n`;
-    csv += `Pra-Painting (${labelPrep}),"Flash Rust Cadangan ${mp.flashPct}%","${mp.prepMaterialTeks}",${mp.orgPrep} Orang (${mp.reguPrep} Regu),${mp.targetM2Cerah.toFixed(2)} M2/hari\n`;
-    csv += `Tim Fabrikasi / Erection Baja,"Target ${mp.hari} Hari | ${mp.jamEfektif} Jam/Hari | ${mp.mhTon} MH/Ton",${Math.ceil(mp.orgBajaNormal)} Orang,${mp.orgBajaCuaca} Orang,${mp.targetTonCerah.toFixed(3)} Ton/hari\n`;
-    csv += `Tim Painting (3 Coat),"Kapasitas ${mp.prodCat} M2/hari/regu",${mp.timCatCuaca * 2} Orang,${mp.orgCatTotal} Orang (${mp.timCatCuaca} Regu),${mp.targetM2Cerah.toFixed(2)} M2/hari\n`;
-    csv += `,,TOTAL SEMUA PERSONIL,${mp.totalSemuaOrang} Orang,\n`;
-  }
-
-  const namaFileAman = dwg !== '-' ? dwg.replace(/[^a-zA-Z0-9-_]/g, '_') : proyek.replace(/[^a-zA-Z0-9-_]/g, '_');
-  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = `BOQ_${namaFileAman}.csv`;
-  a.click();
-  URL.revokeObjectURL(url);
 }
 
 muatInfoProyek();
 ubahKategori();
 simpanDanRender();
 
-document.body.insertAdjacentHTML('beforeend', '<div style="text-align:center; font-size:11px; color:#64748b; margin-top:16px;">Kalkulator Tonase &amp; Painting &bull; <b>Versi 1.2.0</b></div>');
+document.body.insertAdjacentHTML('beforeend', '<div style="text-align:center; font-size:11px; color:#64748b; margin-top:16px;">Kalkulator Tonase &amp; Painting &bull; <b>Versi 1.3.0</b></div>');

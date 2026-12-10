@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tonase-painting-v1.2.1';
+const CACHE_NAME = 'tonase-painting-v1.3.0';
 const ASSETS = [
   './',
   './index.html',
@@ -7,6 +7,7 @@ const ASSETS = [
   './database_baja.js',
   './app.js',
   './manpower.js',
+  './excel_export.js',
   './export.js',
   './manifest.json'
 ];
