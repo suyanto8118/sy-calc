@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.suyanto8118.twa",
+        "sha256_cert_fingerprints": ["C1:58:C6:60:D1:AE:BF:97:87:9F:F5:22:85:DF:64:4C:03:66:86:3A:9E:0A:DF:60:1D:91:C7:08:29:6A:D4:A4"]
+      }
+    }]
