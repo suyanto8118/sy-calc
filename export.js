@@ -120,10 +120,12 @@ function exportCSV() {
 
   if (typeof hitungManpower === 'function') {
     const mp = hitungManpower();
-    csv += `ESTIMASI PERSONIL & CUACA,Parameter Kerja,Personil Normal,Personil + Cuaca (${mp.cuacaPct}%),Target Hari Cerah (${mp.hariCerahEfektif.toFixed(1)} Hari)\n`;
+    const labelPrep = mp.prepJenis === 'blast' ? 'Sandblasting Sa 2.5' : 'Power Tool St 2/St 3';
+    csv += `PRA-PAINTING & PERSONIL,Parameter Kerja,Consumable / Normal,Personil + Cuaca (${mp.cuacaPct}%),Target Hari Cerah (${mp.hariCerahEfektif.toFixed(1)} Hari)\n`;
+    csv += `Pra-Painting (${labelPrep}),"Flash Rust Cadangan ${mp.flashPct}%","${mp.prepMaterialTeks}",${mp.orgPrep} Orang (${mp.reguPrep} Regu),${mp.targetM2Cerah.toFixed(2)} M2/hari\n`;
     csv += `Tim Fabrikasi / Erection Baja,"Target ${mp.hari} Hari | ${mp.jamEfektif} Jam/Hari | ${mp.mhTon} MH/Ton",${Math.ceil(mp.orgBajaNormal)} Orang,${mp.orgBajaCuaca} Orang,${mp.targetTonCerah.toFixed(3)} Ton/hari\n`;
-    csv += `Tim Blasting & Painting (3 Coat),"Kapasitas ${mp.prodCat} M2/hari/regu",${mp.timCatCuaca * 2} Orang,${mp.orgCatTotal} Orang (${mp.timCatCuaca} Regu),${mp.targetM2Cerah.toFixed(2)} M2/hari\n`;
-    csv += `,,TOTAL PERSONIL PROYEK,${mp.totalSemuaOrang} Orang,\n`;
+    csv += `Tim Painting (3 Coat),"Kapasitas ${mp.prodCat} M2/hari/regu",${mp.timCatCuaca * 2} Orang,${mp.orgCatTotal} Orang (${mp.timCatCuaca} Regu),${mp.targetM2Cerah.toFixed(2)} M2/hari\n`;
+    csv += `,,TOTAL SEMUA PERSONIL,${mp.totalSemuaOrang} Orang,\n`;
   }
 
   const namaFileAman = dwg !== '-' ? dwg.replace(/[^a-zA-Z0-9-_]/g, '_') : proyek.replace(/[^a-zA-Z0-9-_]/g, '_');
@@ -140,4 +142,4 @@ muatInfoProyek();
 ubahKategori();
 simpanDanRender();
 
-document.body.insertAdjacentHTML('beforeend', '<div style="text-align:center; font-size:11px; color:#64748b; margin-top:16px;">Kalkulator Tonase &amp; Painting &bull; <b>Versi 1.1.0</b></div>');
+document.body.insertAdjacentHTML('beforeend', '<div style="text-align:center; font-size:11px; color:#64748b; margin-top:16px;">Kalkulator Tonase &amp; Painting &bull; <b>Versi 1.2.0</b></div>');
