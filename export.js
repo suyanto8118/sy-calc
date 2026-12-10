@@ -1,3 +1,5 @@
+let totalBeratGlobal = 0;
+
 function hitungDetailLapisan(luas, dftId, vsId, lossId, thinId, ukuranKemasan) {
   const dft = parseFloat(document.getElementById(dftId).value) || 0;
   const vs = parseFloat(document.getElementById(vsId).value) || 0;
@@ -68,12 +70,16 @@ function simpanDanRender() {
     });
   }
 
+  totalBeratGlobal = totalKg;
   totalLuasGlobal = totalM2;
   document.getElementById('tot-kg').textContent = totalKg.toFixed(2);
   document.getElementById('tot-ton').textContent = (totalKg / 1000).toFixed(3) + ' T';
   document.getElementById('tot-m2').textContent = totalM2.toFixed(3) + ' M²';
 
   hitungCat();
+  if (typeof hitungManpower === 'function') {
+    hitungManpower();
+  }
 }
 
 function exportCSV() {
@@ -110,7 +116,15 @@ function exportCSV() {
   csv += `1st Coat - Primer,"DFT ${d1}um | VS ${vs1}% | Loss ${l1}% | Thin ${t1}%",${sumM2.toFixed(3)},${cat.c1.liter.toFixed(2)},${cat.c1.kemasan},${cat.c1.thinner.toFixed(2)}\n`;
   csv += `2nd Coat - Intermediate,"DFT ${d2}um | VS ${vs2}% | Loss ${l2}% | Thin ${t2}%",${sumM2.toFixed(3)},${cat.c2.liter.toFixed(2)},${cat.c2.kemasan},${cat.c2.thinner.toFixed(2)}\n`;
   csv += `3rd Coat - Topcoat,"DFT ${d3}um | VS ${vs3}% | Loss ${l3}% | Thin ${t3}%",${sumM2.toFixed(3)},${cat.c3.liter.toFixed(2)},${cat.c3.kemasan},${cat.c3.thinner.toFixed(2)}\n`;
-  csv += `,,TOTAL KEBUTUHAN,${cat.totLit.toFixed(2)},,${cat.totThin.toFixed(2)}\n`;
+  csv += `,,TOTAL KEBUTUHAN,${cat.totLit.toFixed(2)},,${cat.totThin.toFixed(2)}\n\n`;
+
+  if (typeof hitungManpower === 'function') {
+    const mp = hitungManpower();
+    csv += `ESTIMASI PERSONIL & CUACA,Parameter Kerja,Personil Normal,Personil + Cuaca (${mp.cuacaPct}%),Target Hari Cerah (${mp.hariCerahEfektif.toFixed(1)} Hari)\n`;
+    csv += `Tim Fabrikasi / Erection Baja,"Target ${mp.hari} Hari | ${mp.jamEfektif} Jam/Hari | ${mp.mhTon} MH/Ton",${Math.ceil(mp.orgBajaNormal)} Orang,${mp.orgBajaCuaca} Orang,${mp.targetTonCerah.toFixed(3)} Ton/hari\n`;
+    csv += `Tim Blasting & Painting (3 Coat),"Kapasitas ${mp.prodCat} M2/hari/regu",${mp.timCatCuaca * 2} Orang,${mp.orgCatTotal} Orang (${mp.timCatCuaca} Regu),${mp.targetM2Cerah.toFixed(2)} M2/hari\n`;
+    csv += `,,TOTAL PERSONIL PROYEK,${mp.totalSemuaOrang} Orang,\n`;
+  }
 
   const namaFileAman = dwg !== '-' ? dwg.replace(/[^a-zA-Z0-9-_]/g, '_') : proyek.replace(/[^a-zA-Z0-9-_]/g, '_');
   const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
@@ -126,4 +140,4 @@ muatInfoProyek();
 ubahKategori();
 simpanDanRender();
 
-document.body.insertAdjacentHTML('beforeend', '<div style="text-align:center; font-size:11px; color:#64748b; margin-top:16px;">Kalkulator Tonase &amp; Painting &bull; <b>Versi 1.0.0</b></div>');
+document.body.insertAdjacentHTML('beforeend', '<div style="text-align:center; font-size:11px; color:#64748b; margin-top:16px;">Kalkulator Tonase &amp; Painting &bull; <b>Versi 1.1.0</b></div>');
