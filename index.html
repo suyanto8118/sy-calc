@@ -10,10 +10,14 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
+  <header style="position:relative;">
+    <button onclick="bukaModalHelp()" style="position:absolute; top:14px; right:14px; background:#eff6ff; color:#1e3a8a; border:1px solid #bfdbfe; border-radius:6px; padding:6px 11px; font-size:12px; font-weight:bold; cursor:pointer; box-shadow:0 1px 3px rgba(0,0,0,0.1);">
+      ❓ HELP
+    </button>
     <h1>Kalkulator Tonase &amp; Painting</h1>
     <p>Baja SNI/JIS, Pipa CS 1/2"-80", Custom Pipe &amp; Elbow, Cat 3 Lapis</p>
   </header>
+
   <div class="card">
     <div class="card-title">0. Identitas Proyek &amp; Drawing</div>
     <div class="form-group">
@@ -31,6 +35,7 @@
       </div>
     </div>
   </div>
+
   <div class="card">
     <div class="card-title">1. Input Material</div>
     <div class="form-group">
@@ -46,10 +51,12 @@
         <option value="plat">Pelat Baja / Strip (P x L x Tebal)</option>
       </select>
     </div>
+
     <div class="form-group" id="grup-ukuran">
       <label for="ukuran">Ukuran / Spesifikasi</label>
       <select id="ukuran" onchange="hitungPreview()"></select>
     </div>
+
     <div class="row-2" id="grup-dimensi-standar">
       <div class="form-group">
         <label id="label-nilai" for="nilai">Panjang (Meter)</label>
@@ -60,6 +67,7 @@
         <input type="number" id="qty" step="1" value="1" min="1" oninput="hitungPreview()">
       </div>
     </div>
+
     <div id="grup-pipa-custom" style="display:none;">
       <div class="form-group">
         <label for="cp-nama">Label / Keterangan Pipa (Opsional)</label>
@@ -93,6 +101,7 @@
         </select>
       </div>
     </div>
+
     <div id="grup-elbow-custom" style="display:none;">
       <div class="form-group">
         <label for="ce-nama">Label / Keterangan Elbow (Opsional)</label>
@@ -134,6 +143,7 @@
         </select>
       </div>
     </div>
+
     <div id="grup-plat" style="display:none;">
       <div class="row-2">
         <div class="form-group">
@@ -163,12 +173,14 @@
         <input type="number" id="plat-qty" step="1" value="1" min="1" oninput="hitungPreview()">
       </div>
     </div>
+
     <div class="preview-box">
       <div class="preview-item"><span>Estimasi Berat</span><strong id="prev-kg">0.00 KG</strong></div>
       <div class="preview-item"><span>Luas Painting</span><strong id="prev-m2">0.000 M²</strong></div>
     </div>
     <button class="btn btn-primary" onclick="tambahItem()">+ Tambah ke Daftar Rekap</button>
   </div>
+
   <div class="card">
     <div class="card-title">2. Rekapitulasi Proyek (BOQ)</div>
     <div class="summary-grid">
@@ -202,18 +214,16 @@
       </div>
       <div class="coat-sub"><span>Kebutuhan Thinner Primer:</span><strong id="res-thin-1">0.00 Liter</strong></div>
     </div>
-
     <div class="coat-box">
       <div class="coat-header"><span>2nd Coat: INTERMEDIATE</span><span class="coat-res" id="lit-inter">0.00 L (0 Pail)</span></div>
       <div class="row-4">
-        <div class="form-group" style="margin-bottom:0;"><label for="dft-2">DFT (µm)</label><input type="number" id="dft-2" value="100" oninput="hitungCat()"></div>
-        <div class="form-group" style="margin-bottom:0;"><label for="vs-2">VS (%)</label><input type="number" id="vs-2" value="65" oninput="hitungCat()"></div>
+        <div class="form-group" style="margin-bottom:0;"><label for="dft-2">DFT (µm)</label><input type="number" id="dft-2" value="125" oninput="hitungCat()"></div>
+        <div class="form-group" style="margin-bottom:0;"><label for="vs-2">VS (%)</label><input type="number" id="vs-2" value="70" oninput="hitungCat()"></div>
         <div class="form-group" style="margin-bottom:0;"><label for="loss-2">Loss (%)</label><input type="number" id="loss-2" value="25" oninput="hitungCat()"></div>
         <div class="form-group" style="margin-bottom:0;"><label for="thin-2">Thin (%)</label><input type="number" id="thin-2" value="10" oninput="hitungCat()"></div>
       </div>
       <div class="coat-sub"><span>Kebutuhan Thinner Intermediate:</span><strong id="res-thin-2">0.00 Liter</strong></div>
     </div>
-
     <div class="coat-box">
       <div class="coat-header"><span>3rd Coat: TOPCOAT</span><span class="coat-res" id="lit-top">0.00 L (0 Pail)</span></div>
       <div class="row-4">
@@ -224,17 +234,175 @@
       </div>
       <div class="coat-sub"><span>Kebutuhan Thinner Topcoat:</span><strong id="res-thin-3">0.00 Liter</strong></div>
     </div>
-
     <div class="preview-box">
       <div class="preview-item"><span>Total Semua Cat</span><strong id="lit-total">0.00 Liter</strong></div>
       <div class="preview-item"><span>Total Thinner</span><strong id="thin-total">0.00 Liter</strong></div>
     </div>
-
     <button class="btn btn-success" onclick="exportCSV()">Export Excel BOQ Lengkap</button>
     <button class="btn btn-danger" onclick="hapusSemua()">Reset Daftar</button>
   </div>
 
-   
+  <!-- MODAL HELP 4 TAB -->
+  <div id="modal-help" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.68); z-index:9999; align-items:center; justify-content:center; padding:14px;">
+    <div style="background:#fff; width:100%; max-width:450px; border-radius:12px; padding:16px; max-height:88vh; overflow-y:auto; box-shadow:0 12px 28px rgba(0,0,0,0.25);">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #e2e8f0; padding-bottom:10px; margin-bottom:12px;">
+        <strong style="font-size:15px; color:#1e3a8a;">Pusat Bantuan &amp; Pengaturan</strong>
+        <button onclick="tutupModalHelp()" style="background:none; border:none; font-size:22px; color:#64748b; cursor:pointer; line-height:1;">&times;</button>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:5px; margin-bottom:14px;">
+        <button id="tab-h-panduan" onclick="pilihTabHelp('panduan')" style="padding:7px 4px; border-radius:6px; border:1px solid #1e3a8a; background:#1e3a8a; color:#fff; font-weight:bold; font-size:11px; cursor:pointer;">📖 Panduan</button>
+        <button id="tab-h-update" onclick="pilihTabHelp('update')" style="padding:7px 4px; border-radius:6px; border:1px solid #cbd5e1; background:#f8fafc; color:#334155; font-weight:bold; font-size:11px; cursor:pointer;">🔄 Update</button>
+        <button id="tab-h-backup" onclick="pilihTabHelp('backup')" style="padding:7px 4px; border-radius:6px; border:1px solid #cbd5e1; background:#f8fafc; color:#334155; font-weight:bold; font-size:11px; cursor:pointer;">💾 Backup</button>
+        <button id="tab-h-info" onclick="pilihTabHelp('info')" style="padding:7px 4px; border-radius:6px; border:1px solid #cbd5e1; background:#f8fafc; color:#334155; font-weight:bold; font-size:11px; cursor:pointer;">🆕 Rilis</button>
+      </div>
+
+      <!-- 1. PANDUAN -->
+      <div id="isi-h-panduan" style="font-size:12px; line-height:1.5; color:#334155;">
+        <div style="background:#f8fafc; padding:10px; border-radius:8px; border:1px solid #e2e8f0; margin-bottom:8px;">
+          <strong style="color:#1e3a8a;">1. Berat &amp; Luas Material:</strong><br>
+          • Pipa &amp; Elbow Custom: <code>(OD - WT) × WT × 0.0246615</code>.<br>
+          • Radius Elbow Custom: <b>LR</b> = <code>1.5 × OD</code>, <b>SR</b> = <code>1.0 × OD</code>, atau Radius Manual (mm).<br>
+          • Pelat Baja: Massa jenis <code>7.850 kg/m³</code>.
+        </div>
+        <div style="background:#f8fafc; padding:10px; border-radius:8px; border:1px solid #e2e8f0; margin-bottom:8px;">
+          <strong style="color:#1e3a8a;">2. Kebutuhan Cat &amp; Thinner:</strong><br>
+          • Daya sebar teoritis (TSR) = <code>(VS% × 10) / DFT (µm)</code>.<br>
+          • Liter Cat = <code>(Luas M² / TSR) × (1 + Loss%)</code>.<br>
+          • Loss standar: <code>15-20%</code> (workshop), <code>25-35%</code> (spray lapangan).
+        </div>
+        <div style="background:#f8fafc; padding:10px; border-radius:8px; border:1px solid #e2e8f0;">
+          <strong style="color:#1e3a8a;">3. Jadwal &amp; Man-Power:</strong><br>
+          • Faktor hujan otomatis menambah kebutuhan regu/personil agar target hari kerja tetap aman.
+        </div>
+      </div>
+
+      <!-- 2. UPDATE -->
+      <div id="isi-h-update" style="display:none; text-align:center; padding:8px 2px;">
+        <p style="font-size:12.5px; color:#475569; margin-bottom:12px;">
+          Tarik pembaruan fitur &amp; database terbaru dari server GitHub tanpa perlu uninstall aplikasi dan tanpa menghapus daftar proyek Anda.
+        </p>
+        <div id="status-update-teks" style="font-size:12px; color:#1e3a8a; font-weight:bold; margin-bottom:10px;"></div>
+        <button onclick="jalankanUpdatePaksa()" style="width:100%; padding:11px; background:#16a34a; color:#fff; border:none; border-radius:8px; font-weight:bold; font-size:13.5px; cursor:pointer;">
+          ⬇️ Cek &amp; Tarik Update Sekarang
+        </button>
+      </div>
+
+      <!-- 3. BACKUP & RESTORE -->
+      <div id="isi-h-backup" style="display:none; font-size:12.5px; color:#475569;">
+        <p style="margin-bottom:10px;">Simpan daftar BOQ proyek ke file cadangan (<code>.json</code>) untuk dikirim ke rekan kerja atau dipindahkan ke HP lain:</p>
+        <button onclick="exportBackupJSON()" style="width:100%; padding:10px; background:#1e3a8a; color:#fff; border:none; border-radius:8px; font-weight:bold; font-size:13px; cursor:pointer; margin-bottom:12px;">
+          📤 Download File Backup Proyek (.json)
+        </button>
+        <div style="border-top:1px dashed #cbd5e1; padding-top:10px;">
+          <label style="display:block; font-weight:bold; color:#334155; margin-bottom:6px;">📥 Muat / Restore File Backup (.json):</label>
+          <input type="file" id="input-restore-json" accept=".json" onchange="importBackupJSON(event)" style="width:100%; font-size:12px;">
+        </div>
+      </div>
+
+      <!-- 4. INFO RILIS & SARAN -->
+      <div id="isi-h-info" style="display:none; font-size:12px; line-height:1.5; color:#334155;">
+        <div style="background:#eff6ff; padding:10px; border-radius:8px; border:1px solid #bfdbfe; margin-bottom:12px;">
+          <strong style="color:#1e3a8a;">Catatan Rilis Terbaru (v1.4.0):</strong><br>
+          • Penambahan kalkulator <b>Elbow 90° Custom</b> (LR, SR &amp; Radius Manual).<br>
+          • Penambahan pusat bantuan <b>HELP</b> (Panduan, Auto-Update, Backup JSON).<br>
+          • Dukungan Pipa CS 1/2" - 80", Baja SNI/JIS &amp; Export Excel BOQ.
+        </div>
+        <button onclick="kirimSaranWA()" style="width:100%; padding:10px; background:#25d366; color:#fff; border:none; border-radius:8px; font-weight:bold; font-size:13px; cursor:pointer;">
+          💬 Lapor Bug / Request Fitur via WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+
+   <script>
+    function bukaModalHelp() {
+      document.getElementById('modal-help').style.display = 'flex';
+      pilihTabHelp('panduan');
+    }
+    function tutupModalHelp() {
+      document.getElementById('modal-help').style.display = 'none';
+    }
+    function pilihTabHelp(tab) {
+      const daftar = ['panduan', 'update', 'backup', 'info'];
+      daftar.forEach(function(item) {
+        const aktif = item === tab;
+        document.getElementById('isi-h-' + item).style.display = aktif ? 'block' : 'none';
+        const btn = document.getElementById('tab-h-' + item);
+        btn.style.background = aktif ? '#1e3a8a' : '#f8fafc';
+        btn.style.color = aktif ? '#fff' : '#334155';
+        btn.style.borderColor = aktif ? '#1e3a8a' : '#cbd5e1';
+      });
+    }
+    async function jalankanUpdatePaksa() {
+      const statusEl = document.getElementById('status-update-teks');
+      if (!navigator.onLine) {
+        statusEl.style.color = '#dc2626';
+        statusEl.textContent = '❌ Tidak ada internet. Aktifkan data/Wi-Fi dulu.';
+        return;
+      }
+      statusEl.style.color = '#1e3a8a';
+      statusEl.textContent = '⏳ Membersihkan cache lama & menarik versi baru...';
+      try {
+        if ('caches' in window) {
+          const keys = await caches.keys();
+          await Promise.all(keys.map(function(k) { return caches.delete(k); }));
+        }
+        if ('serviceWorker' in navigator) {
+          const regs = await navigator.serviceWorker.getRegistrations();
+          for (let i = 0; i < regs.length; i++) {
+            await regs[i].update();
+          }
+        }
+        statusEl.style.color = '#16a34a';
+        statusEl.textContent = '✅ Berhasil! Memuat ulang aplikasi...';
+        setTimeout(function() { window.location.reload(true); }, 800);
+      } catch (e) {
+        window.location.reload(true);
+      }
+    }
+    function exportBackupJSON() {
+      const paket = {
+        info: JSON.parse(localStorage.getItem('info_proyek_v1') || '{}'),
+        rekap: JSON.parse(localStorage.getItem('rekap_fab_v1') || '[]')
+      };
+      const blob = new Blob([JSON.stringify(paket, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const namaFile = (paket.info.proyek || 'Proyek_SYCalc').replace(/[^a-z0-9]/gi, '_');
+      a.href = url;
+      a.download = 'Backup_' + namaFile + '.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+    function importBackupJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (data.info) localStorage.setItem('info_proyek_v1', JSON.stringify(data.info));
+          if (Array.isArray(data.rekap)) {
+            daftarRekap = data.rekap;
+            muatInfoProyek();
+            simpanDanRender();
+            alert('✅ Data proyek berhasil dipulihkan!');
+            tutupModalHelp();
+          } else {
+            alert('❌ Format file backup tidak valid.');
+          }
+        } catch (err) {
+          alert('❌ Gagal membaca file backup.');
+        }
+      };
+      reader.readAsText(file);
+    }
+    function kirimSaranWA() {
+      const pesan = encodeURIComponent('Halo Admin SY Calc (v1.4.0), saya ingin memberi masukan / request fitur:');
+      window.open('https://wa.me' + pesan, '_blank');
+    }
+  </script>
 
   <script src="database.js"></script>
   <script src="database_baja.js"></script>
