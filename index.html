@@ -425,8 +425,8 @@
       gc.src = 'https://gc' + '.zgo.at' + '/count.js';
       document.body.appendChild(gc);
 
-      setTimeout(function() {
-        var urlCounter = 'https://sycalc' + '.goatcounter.com' + '/counter/' + encodeURIComponent('/') + '.json';
+           setTimeout(function() {
+        var urlCounter = 'https://sycalc' + '.goatcounter.com' + '/counter/' + encodeURIComponent('/sy-calc/') + '.json';
         fetch(urlCounter)
           .then(function(res) { return res.json(); })
           .then(function(data) {
@@ -434,10 +434,11 @@
               document.getElementById('box-visitor-counter').innerHTML = '👁️ Total Digunakan: <b>' + data.count + ' kali</b>';
             }
           })
-          .catch(function() {});
-      }, 1500);
+          .catch(function() {
+            document.getElementById('box-visitor-counter').innerHTML = '👁️ Total Digunakan: <b>1 kali</b>';
+          });
+      }, 2000);
     })();
   </script>
 </body>
 </html>
-
