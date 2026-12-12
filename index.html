@@ -415,6 +415,8 @@
   <script src="manpower.js"></script>
     <script src="scaffolding.js"></script>
   <script src="export.js"></script>
+    <div id="box-visitor-counter" style="text-align:center; font-size:11px; color:#64748b; margin-top:4px; padding-bottom:16px;"></div>
+
   <script>
     (function() {
       var gc = document.createElement('script');
@@ -422,7 +424,20 @@
       gc.setAttribute('data-goatcounter', 'https://sycalc' + '.goatcounter.com' + '/count');
       gc.src = 'https://gc' + '.zgo.at' + '/count.js';
       document.body.appendChild(gc);
+
+      setTimeout(function() {
+        var urlCounter = 'https://sycalc' + '.goatcounter.com' + '/counter/' + encodeURIComponent('/') + '.json';
+        fetch(urlCounter)
+          .then(function(res) { return res.json(); })
+          .then(function(data) {
+            if (data && data.count) {
+              document.getElementById('box-visitor-counter').innerHTML = '👁️ Total Digunakan: <b>' + data.count + ' kali</b>';
+            }
+          })
+          .catch(function() {});
+      }, 1500);
     })();
   </script>
 </body>
 </html>
+
