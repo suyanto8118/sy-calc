@@ -1,226 +1,247 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Kalkulator Tonase & Painting</title>
-<link rel="stylesheet" href="style.css">
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#1e40af">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#1e3a8a">
+  <title>Kalkulator Tonase & Painting</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-<header>
-  <h1>Kalkulator Tonase & Painting</h1>
-  <p>Baja SNI/JIS, Pipa CS 1/2"-80", Custom Pipe, Cat 3 Lapis & Thinner</p>
-</header>
-
-<div class="card">
-  <div class="card-title">0. Identitas Proyek & Drawing</div>
-  <div class="form-group">
-    <label for="info-proyek">Nama Proyek / Pekerjaan</label>
-    <input type="text" id="info-proyek" placeholder="Contoh: Fabrikasi Pipe Rack Area B" oninput="simpanInfoProyek()">
-  </div>
-  <div class="row-2">
+  <header>
+    <h1>Kalkulator Tonase &amp; Painting</h1>
+    <p>Baja SNI/JIS, Pipa CS 1/2"-80", Custom Pipe &amp; Elbow, Cat 3 Lapis</p>
+  </header>
+  <div class="card">
+    <div class="card-title">0. Identitas Proyek &amp; Drawing</div>
     <div class="form-group">
-      <label for="info-dwg">No. Drawing / Spool</label>
-      <input type="text" id="info-dwg" placeholder="Contoh: DWG-STR-01" oninput="simpanInfoProyek()">
-    </div>
-    <div class="form-group">
-      <label for="info-pic">Estimator / PIC</label>
-      <input type="text" id="info-pic" placeholder="Nama Anda" oninput="simpanInfoProyek()">
-    </div>
-  </div>
-</div>
-
-<div class="card">
-  <div class="card-title">1. Input Material</div>
-  <div class="form-group">
-    <label for="kategori">Kategori Material</label>
-    <select id="kategori" onchange="ubahKategori()">
-      <option value="pipa">Pipa Carbon Steel 1/2" - 80" (Per Meter)</option>
-      <option value="pipa_custom">Pipa Custom (Input OD & Tebal Manual)</option>
-      <option value="elbow">Elbow 90° LR 1/2" - 80" (Per Pcs)</option>
-      <option value="tee_flange">Equal Tee & Flange (Per Pcs)</option>
-      <option value="wf">Profil Baja WF & H-Beam (Per Meter)</option>
-      <option value="sekunder">Profil UNP, CNP & Siku (Per Meter)</option>
-      <option value="plat">Pelat Baja / Strip (P x L x Tebal)</option>
-    </select>
-  </div>
-
-  <div class="form-group" id="grup-ukuran">
-    <label for="ukuran">Ukuran / Spesifikasi</label>
-    <select id="ukuran" onchange="hitungPreview()"></select>
-  </div>
-
-  <div id="grup-dimensi-standar" class="row-2">
-    <div class="form-group">
-      <label id="label-nilai" for="nilai">Panjang (Meter)</label>
-      <input type="number" id="nilai" step="any" value="6" min="0" oninput="hitungPreview()">
-    </div>
-    <div class="form-group">
-      <label for="qty">Jumlah (Qty / Pcs)</label>
-      <input type="number" id="qty" step="1" value="1" min="1" oninput="hitungPreview()">
-    </div>
-  </div>
-
-  <div id="grup-pipa-custom" style="display:none;">
-    <div class="form-group">
-      <label for="cp-nama">Label / Keterangan Pipa (Opsional)</label>
-      <input type="text" id="cp-nama" placeholder="Contoh: Pipa 36&quot; Sch 80 / Rolled Pipe" oninput="hitungPreview()">
+      <label for="info-proyek">Nama Proyek / Pekerjaan</label>
+      <input type="text" id="info-proyek" placeholder="Contoh: Fabrikasi Pipe Rack Area B" oninput="simpanInfoProyek()">
     </div>
     <div class="row-2">
-      <div class="form-group">
-        <label for="cp-od">Diameter Luar / OD (mm)</label>
-        <input type="number" id="cp-od" step="any" value="914.4" min="0" oninput="hitungPreview()">
+      <div class="form-group" style="margin-bottom:0;">
+        <label for="info-dwg">No. Drawing / Spool</label>
+        <input type="text" id="info-dwg" placeholder="Contoh: DWG-STR-01" oninput="simpanInfoProyek()">
       </div>
-      <div class="form-group">
-        <label for="cp-wt">Tebal Dinding / WT (mm)</label>
-        <input type="number" id="cp-wt" step="any" value="12.7" min="0" oninput="hitungPreview()">
-      </div>
-    </div>
-    <div class="row-2">
-      <div class="form-group">
-        <label for="cp-panjang">Panjang (Meter)</label>
-        <input type="number" id="cp-panjang" step="any" value="6" min="0" oninput="hitungPreview()">
-      </div>
-      <div class="form-group">
-        <label for="cp-qty">Jumlah (Batang)</label>
-        <input type="number" id="cp-qty" step="1" value="1" min="1" oninput="hitungPreview()">
+      <div class="form-group" style="margin-bottom:0;">
+        <label for="info-pic">Estimator / PIC</label>
+        <input type="text" id="info-pic" placeholder="Nama Anda" oninput="simpanInfoProyek()">
       </div>
     </div>
+  </div>
+  <div class="card">
+    <div class="card-title">1. Input Material</div>
     <div class="form-group">
-      <label for="cp-sisi">Sisi Pengecatan Pipa</label>
-      <select id="cp-sisi" onchange="hitungPreview()">
-        <option value="1">Sisi Luar Saja (External Coating)</option>
-        <option value="2">Luar & Dalam (External + Internal Lining)</option>
+      <label for="kategori">Kategori Material</label>
+      <select id="kategori" onchange="ubahKategori()">
+        <option value="pipa">Pipa Carbon Steel 1/2" - 80" (Per Meter)</option>
+        <option value="pipa_custom">Pipa Custom (Input OD &amp; Tebal Manual)</option>
+        <option value="elbow_custom">Elbow 90° Custom (Input OD, Tebal &amp; Radius)</option>
+        <option value="elbow">Elbow 90° LR 1/2" - 80" (Per Pcs)</option>
+        <option value="tee_flange">Equal Tee &amp; Flange (Per Pcs)</option>
+        <option value="wf">Profil Baja WF &amp; H-Beam (Per Meter)</option>
+        <option value="sekunder">Profil UNP, CNP &amp; Siku (Per Meter)</option>
+        <option value="plat">Pelat Baja / Strip (P x L x Tebal)</option>
       </select>
     </div>
-  </div>
-
-  <div id="grup-plat" style="display:none;">
-    <div class="row-2">
-      <div class="form-group"><label for="plat-p">Panjang (mm)</label><input type="number" id="plat-p" value="1000" min="0" oninput="hitungPreview()"></div>
-      <div class="form-group"><label for="plat-l">Lebar (mm)</label><input type="number" id="plat-l" value="1000" min="0" oninput="hitungPreview()"></div>
+    <div class="form-group" id="grup-ukuran">
+      <label for="ukuran">Ukuran / Spesifikasi</label>
+      <select id="ukuran" onchange="hitungPreview()"></select>
     </div>
-    <div class="row-2">
-      <div class="form-group"><label for="plat-t">Tebal (mm)</label><input type="number" id="plat-t" value="6" step="any" min="0" oninput="hitungPreview()"></div>
+    <div class="row-2" id="grup-dimensi-standar">
       <div class="form-group">
-        <label for="plat-sisi">Sisi Cat</label>
-        <select id="plat-sisi" onchange="hitungPreview()">
-          <option value="2">2 Sisi (Atas & Bawah)</option>
-          <option value="1">1 Sisi Saja</option>
+        <label id="label-nilai" for="nilai">Panjang (Meter)</label>
+        <input type="number" id="nilai" step="any" value="6" min="0" oninput="hitungPreview()">
+      </div>
+      <div class="form-group">
+        <label for="qty">Jumlah (Qty / Pcs)</label>
+        <input type="number" id="qty" step="1" value="1" min="1" oninput="hitungPreview()">
+      </div>
+    </div>
+    <div id="grup-pipa-custom" style="display:none;">
+      <div class="form-group">
+        <label for="cp-nama">Label / Keterangan Pipa (Opsional)</label>
+        <input type="text" id="cp-nama" placeholder="Contoh: Pipa 36&quot; Sch 80 / Rolled Pipe" oninput="hitungPreview()">
+      </div>
+      <div class="row-2">
+        <div class="form-group">
+          <label for="cp-od">Diameter Luar / OD (mm)</label>
+          <input type="number" id="cp-od" step="any" value="914.4" min="0" oninput="hitungPreview()">
+        </div>
+        <div class="form-group">
+          <label for="cp-wt">Tebal Dinding / WT (mm)</label>
+          <input type="number" id="cp-wt" step="any" value="12.7" min="0" oninput="hitungPreview()">
+        </div>
+      </div>
+      <div class="row-2">
+        <div class="form-group">
+          <label for="cp-panjang">Panjang (Meter)</label>
+          <input type="number" id="cp-panjang" step="any" value="6" min="0" oninput="hitungPreview()">
+        </div>
+        <div class="form-group">
+          <label for="cp-qty">Jumlah (Batang)</label>
+          <input type="number" id="cp-qty" step="1" value="1" min="1" oninput="hitungPreview()">
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="cp-sisi">Sisi Pengecatan Pipa</label>
+        <select id="cp-sisi" onchange="hitungPreview()">
+          <option value="1">Sisi Luar Saja (External Coating)</option>
+          <option value="2">Luar &amp; Dalam (External + Internal Lining)</option>
         </select>
       </div>
     </div>
-    <div class="form-group"><label for="plat-qty">Jumlah Pelat (Pcs)</label><input type="number" id="plat-qty" value="1" min="1" oninput="hitungPreview()"></div>
-  </div>
-
-  <div class="preview-box">
-    <div class="preview-item"><span>Estimasi Berat</span><strong id="prev-kg">0.00 KG</strong></div>
-    <div class="preview-item"><span>Luas Painting</span><strong id="prev-m2">0.000 M²</strong></div>
-  </div>
-  <button class="btn btn-primary" onclick="tambahItem()">+ Tambah ke Daftar Rekap</button>
-</div>
-
-<div class="card">
-  <div class="card-title">2. Rekapitulasi Proyek (BOQ)</div>
-  <div class="summary-grid">
-    <div class="sum-card"><span>Total Berat (KG)</span><strong id="tot-kg">0.00</strong></div>
-    <div class="sum-card"><span>Total Tonase</span><strong id="tot-ton">0.000 T</strong></div>
-    <div class="sum-card"><span>Total Painting</span><strong id="tot-m2">0.000 M²</strong></div>
-  </div>
-
-  <div class="table-wrap">
-    <table>
-      <thead>
-        <tr>
-          <th>Item / Ukuran</th>
-          <th class="num">Vol/Qty</th>
-          <th class="num">Berat (KG)</th>
-          <th class="num">Cat (M²)</th>
-          <th></th>
-        </tr>
-      </thead>
-      <tbody id="tbody-rekap"></tbody>
-    </table>
-  </div>
-</div>
-
-<div class="card">
-  <div class="card-title">3. Konsumsi Cat, Thinner & Kemasan</div>
-  <div class="form-group">
-    <label for="kemasan-cat">Ukuran Kemasan Cat (Untuk Pembulatan Order)</label>
-    <select id="kemasan-cat" onchange="hitungCat()">
-      <option value="20">Pail 20 Liter (Standar Proyek / Industrial)</option>
-      <option value="5">Kaleng / Galon 5 Liter</option>
-    </select>
-  </div>
-
-  <div class="coat-box">
-    <div class="coat-header">
-      <span>1st Coat: PRIMER</span>
-      <span class="coat-res" id="lit-primer">0.00 L (0 Pail)</span>
+    <div id="grup-elbow-custom" style="display:none;">
+      <div class="form-group">
+        <label for="ce-nama">Label / Keterangan Elbow (Opsional)</label>
+        <input type="text" id="ce-nama" placeholder="Contoh: Miter Elbow 90° Dia. 36&quot; t=12mm" oninput="hitungPreview()">
+      </div>
+      <div class="row-2">
+        <div class="form-group">
+          <label for="ce-od">Diameter Luar / OD (mm)</label>
+          <input type="number" id="ce-od" value="609.6" step="any" min="1" oninput="hitungPreview()">
+        </div>
+        <div class="form-group">
+          <label for="ce-wt">Tebal Dinding / WT (mm)</label>
+          <input type="number" id="ce-wt" value="9.53" step="any" min="0.1" oninput="hitungPreview()">
+        </div>
+      </div>
+      <div class="row-2">
+        <div class="form-group">
+          <label for="ce-tipe-r">Tipe Radius (R)</label>
+          <select id="ce-tipe-r" onchange="ubahTipeRadiusElbow()">
+            <option value="1.5" selected>Long Radius (1.5 &times; OD)</option>
+            <option value="1.0">Short Radius (1.0 &times; OD)</option>
+            <option value="manual">Input Radius Manual (mm)</option>
+          </select>
+        </div>
+        <div class="form-group" id="grup-ce-r-manual" style="display:none;">
+          <label for="ce-r-manual">Centerline Radius R (mm)</label>
+          <input type="number" id="ce-r-manual" value="914" step="any" min="1" oninput="hitungPreview()">
+        </div>
+        <div class="form-group" id="grup-ce-qty">
+          <label for="ce-qty">Jumlah (Pcs)</label>
+          <input type="number" id="ce-qty" value="1" min="1" oninput="hitungPreview()">
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="ce-sisi">Sisi Pengecatan Elbow</label>
+        <select id="ce-sisi" onchange="hitungPreview()">
+          <option value="1" selected>Sisi Luar Saja (External Coating)</option>
+          <option value="2">Luar &amp; Dalam (External + Internal Lining)</option>
+        </select>
+      </div>
     </div>
-    <div class="row-4">
-      <div><label>DFT (µm)</label><input type="number" id="dft-1" value="75" oninput="hitungCat()"></div>
-      <div><label>VS (%)</label><input type="number" id="vs-1" value="60" oninput="hitungCat()"></div>
-      <div><label>Loss (%)</label><input type="number" id="loss-1" value="30" oninput="hitungCat()"></div>
-      <div><label>Thin (%)</label><input type="number" id="thin-1" value="10" oninput="hitungCat()"></div>
+    <div id="grup-plat" style="display:none;">
+      <div class="row-2">
+        <div class="form-group">
+          <label for="plat-p">Panjang (mm)</label>
+          <input type="number" id="plat-p" step="any" value="1000" min="0" oninput="hitungPreview()">
+        </div>
+        <div class="form-group">
+          <label for="plat-l">Lebar (mm)</label>
+          <input type="number" id="plat-l" step="any" value="1000" min="0" oninput="hitungPreview()">
+        </div>
+      </div>
+      <div class="row-2">
+        <div class="form-group">
+          <label for="plat-t">Tebal (mm)</label>
+          <input type="number" id="plat-t" step="any" value="6" min="0" oninput="hitungPreview()">
+        </div>
+        <div class="form-group">
+          <label for="plat-sisi">Sisi Cat</label>
+          <select id="plat-sisi" onchange="hitungPreview()">
+            <option value="2" selected>2 Sisi (Atas &amp; Bawah)</option>
+            <option value="1">1 Sisi Saja</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="plat-qty">Jumlah Pelat (Pcs)</label>
+        <input type="number" id="plat-qty" step="1" value="1" min="1" oninput="hitungPreview()">
+      </div>
     </div>
-    <div class="coat-sub"><span>Kebutuhan Thinner Primer:</span><strong id="res-thin-1">0.00 Liter</strong></div>
+    <div class="preview-box">
+      <div class="preview-item"><span>Estimasi Berat</span><strong id="prev-kg">0.00 KG</strong></div>
+      <div class="preview-item"><span>Luas Painting</span><strong id="prev-m2">0.000 M²</strong></div>
+    </div>
+    <button class="btn btn-primary" onclick="tambahItem()">+ Tambah ke Daftar Rekap</button>
   </div>
-
-  <div class="coat-box">
-    <div class="coat-header">
-      <span>2nd Coat: INTERMEDIATE</span>
-      <span class="coat-res" id="lit-inter">0.00 L (0 Pail)</span>
+  <div class="card">
+    <div class="card-title">2. Rekapitulasi Proyek (BOQ)</div>
+    <div class="summary-grid">
+      <div class="sum-card"><span>Total Berat (KG)</span><strong id="tot-kg">0.00</strong></div>
+      <div class="sum-card"><span>Total Tonase</span><strong id="tot-ton">0.000 T</strong></div>
+      <div class="sum-card"><span>Total Painting</span><strong id="tot-m2">0.000 M²</strong></div>
     </div>
-    <div class="row-4">
-      <div><label>DFT (µm)</label><input type="number" id="dft-2" value="100" oninput="hitungCat()"></div>
-      <div><label>VS (%)</label><input type="number" id="vs-2" value="65" oninput="hitungCat()"></div>
-      <div><label>Loss (%)</label><input type="number" id="loss-2" value="30" oninput="hitungCat()"></div>
-      <div><label>Thin (%)</label><input type="number" id="thin-2" value="10" oninput="hitungCat()"></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Item / Ukuran</th><th class="num">Vol/Qty</th><th class="num">Berat (KG)</th><th class="num">Cat (M²)</th><th></th></tr></thead>
+        <tbody id="tbody-rekap"></tbody>
+      </table>
     </div>
-    <div class="coat-sub"><span>Kebutuhan Thinner Intermediate:</span><strong id="res-thin-2">0.00 Liter</strong></div>
   </div>
-
-  <div class="coat-box">
-    <div class="coat-header">
-      <span>3rd Coat: TOPCOAT</span>
-      <span class="coat-res" id="lit-top">0.00 L (0 Pail)</span>
+  <div class="card">
+    <div class="card-title">3. Konsumsi Cat, Thinner &amp; Kemasan</div>
+    <div class="form-group">
+      <label for="kemasan-cat">Ukuran Kemasan Cat (Untuk Pembulatan Order)</label>
+      <select id="kemasan-cat" onchange="hitungCat()">
+        <option value="20" selected>Pail 20 Liter (Standar Proyek / Industrial)</option>
+        <option value="5">Kaleng / Galon 5 Liter</option>
+      </select>
     </div>
-    <div class="row-4">
-      <div><label>DFT (µm)</label><input type="number" id="dft-3" value="50" oninput="hitungCat()"></div>
-      <div><label>VS (%)</label><input type="number" id="vs-3" value="55" oninput="hitungCat()"></div>
-      <div><label>Loss (%)</label><input type="number" id="loss-3" value="30" oninput="hitungCat()"></div>
-      <div><label>Thin (%)</label><input type="number" id="thin-3" value="15" oninput="hitungCat()"></div>
+    <div class="coat-box">
+      <div class="coat-header"><span>1st Coat: PRIMER</span><span class="coat-res" id="lit-primer">0.00 L (0 Pail)</span></div>
+      <div class="row-4">
+        <div class="form-group" style="margin-bottom:0;"><label for="dft-1">DFT (µm)</label><input type="number" id="dft-1" value="75" oninput="hitungCat()"></div>
+        <div class="form-group" style="margin-bottom:0;"><label for="vs-1">VS (%)</label><input type="number" id="vs-1" value="60" oninput="hitungCat()"></div>
+        <div class="form-group" style="margin-bottom:0;"><label for="loss-1">Loss (%)</label><input type="number" id="loss-1" value="25" oninput="hitungCat()"></div>
+        <div class="form-group" style="margin-bottom:0;"><label for="thin-1">Thin (%)</label><input type="number" id="thin-1" value="15" oninput="hitungCat()"></div>
+      </div>
+      <div class="coat-sub"><span>Kebutuhan Thinner Primer:</span><strong id="res-thin-1">0.00 Liter</strong></div>
     </div>
-    <div class="coat-sub"><span>Kebutuhan Thinner Topcoat:</span><strong id="res-thin-3">0.00 Liter</strong></div>
-  </div>
 
-  <div class="preview-box" style="background:#f0fdf4; border-color:#bbf7d0;">
-    <div class="preview-item"><span>Total Semua Cat</span><strong id="lit-total" style="color:#15803d;">0.00 Liter</strong></div>
-    <div class="preview-item"><span>Total Thinner</span><strong id="thin-total" style="color:#15803d;">0.00 Liter</strong></div>
-  </div>
+    <div class="coat-box">
+      <div class="coat-header"><span>2nd Coat: INTERMEDIATE</span><span class="coat-res" id="lit-inter">0.00 L (0 Pail)</span></div>
+      <div class="row-4">
+        <div class="form-group" style="margin-bottom:0;"><label for="dft-2">DFT (µm)</label><input type="number" id="dft-2" value="100" oninput="hitungCat()"></div>
+        <div class="form-group" style="margin-bottom:0;"><label for="vs-2">VS (%)</label><input type="number" id="vs-2" value="65" oninput="hitungCat()"></div>
+        <div class="form-group" style="margin-bottom:0;"><label for="loss-2">Loss (%)</label><input type="number" id="loss-2" value="25" oninput="hitungCat()"></div>
+        <div class="form-group" style="margin-bottom:0;"><label for="thin-2">Thin (%)</label><input type="number" id="thin-2" value="10" oninput="hitungCat()"></div>
+      </div>
+      <div class="coat-sub"><span>Kebutuhan Thinner Intermediate:</span><strong id="res-thin-2">0.00 Liter</strong></div>
+    </div>
 
-  <div class="row-2" style="margin-top: 8px;">
-    <button class="btn btn-success" onclick="exportCSV()">Export CSV Lengkap</button>
+    <div class="coat-box">
+      <div class="coat-header"><span>3rd Coat: TOPCOAT</span><span class="coat-res" id="lit-top">0.00 L (0 Pail)</span></div>
+      <div class="row-4">
+        <div class="form-group" style="margin-bottom:0;"><label for="dft-3">DFT (µm)</label><input type="number" id="dft-3" value="50" oninput="hitungCat()"></div>
+        <div class="form-group" style="margin-bottom:0;"><label for="vs-3">VS (%)</label><input type="number" id="vs-3" value="55" oninput="hitungCat()"></div>
+        <div class="form-group" style="margin-bottom:0;"><label for="loss-3">Loss (%)</label><input type="number" id="loss-3" value="25" oninput="hitungCat()"></div>
+        <div class="form-group" style="margin-bottom:0;"><label for="thin-3">Thin (%)</label><input type="number" id="thin-3" value="15" oninput="hitungCat()"></div>
+      </div>
+      <div class="coat-sub"><span>Kebutuhan Thinner Topcoat:</span><strong id="res-thin-3">0.00 Liter</strong></div>
+    </div>
+
+    <div class="preview-box">
+      <div class="preview-item"><span>Total Semua Cat</span><strong id="lit-total">0.00 Liter</strong></div>
+      <div class="preview-item"><span>Total Thinner</span><strong id="thin-total">0.00 Liter</strong></div>
+    </div>
+
+    <button class="btn btn-success" onclick="exportCSV()">Export Excel BOQ Lengkap</button>
     <button class="btn btn-danger" onclick="hapusSemua()">Reset Daftar</button>
   </div>
-</div>
 
-<script src="database.js"></script>
-<script src="database_baja.js"></script>
-<script src="app.js"></script>
-<script src="manpower.js"></script>
-<script src="excel_export.js"></script>
-<script src="export.js"></script>
+   <script src="database.js"></script>
+  <script src="database_baja.js"></script>
+  <script src="app.js"></script>
+  <script src="excel_export.js"></script>
+  <script src="manpower.js"></script>
+  <script src="export.js"></script>
+</body>
+</html>
 
-<script>
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js');
-  }
-</script>
 </body>
 </html>

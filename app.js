@@ -17,12 +17,20 @@ function simpanInfoProyek() {
   localStorage.setItem('info_proyek_v1', JSON.stringify(info));
 }
 
+function ubahTipeRadiusElbow() {
+  const tipeR = document.getElementById('ce-tipe-r').value;
+  const grupRManual = document.getElementById('grup-ce-r-manual');
+  grupRManual.style.display = tipeR === 'manual' ? 'block' : 'none';
+  hitungPreview();
+}
+
 function ubahKategori() {
   const kat = document.getElementById('kategori').value;
   const selUkuran = document.getElementById('ukuran');
   const grupUkuran = document.getElementById('grup-ukuran');
   const grupStd = document.getElementById('grup-dimensi-standar');
   const grupCustomPipe = document.getElementById('grup-pipa-custom');
+  const grupCustomElbow = document.getElementById('grup-elbow-custom');
   const grupPlat = document.getElementById('grup-plat');
   const labelNilai = document.getElementById('label-nilai');
   const inputNilai = document.getElementById('nilai');
@@ -30,12 +38,15 @@ function ubahKategori() {
   grupUkuran.style.display = 'none';
   grupStd.style.display = 'none';
   grupCustomPipe.style.display = 'none';
+  if (grupCustomElbow) grupCustomElbow.style.display = 'none';
   grupPlat.style.display = 'none';
 
   if (kat === 'plat') {
     grupPlat.style.display = 'block';
   } else if (kat === 'pipa_custom') {
     grupCustomPipe.style.display = 'block';
+  } else if (kat === 'elbow_custom') {
+    if (grupCustomElbow) grupCustomElbow.style.display = 'block';
   } else {
     grupUkuran.style.display = 'block';
     grupStd.style.display = 'grid';
@@ -85,7 +96,6 @@ function kalkulasiSaatIni() {
     const qty = parseInt(document.getElementById('cp-qty').value) || 0;
     const sisi = parseInt(document.getElementById('cp-sisi').value) || 1;
 
-    // Rumus ASME B36.10: Berat/m (kg/m) = (OD - WT) * WT * 0.0246615
     const kgPerM = od > wt ? (od - wt) * wt * 0.0246615 : 0;
     const kelilingLuarM = Math.PI * (od / 1000);
     const idMm = Math.max(0, od - (2 * wt));
@@ -97,6 +107,38 @@ function kalkulasiSaatIni() {
     const namaDasar = labelKustom || `Pipa Custom OD ${od}mm x t ${wt}mm`;
     deskripsi = sisi === 2 ? `${namaDasar} (Ext+Int)` : namaDasar;
     volTeks = `${(panjang * qty).toFixed(2)} m (${qty} btg)`;
+  } else if (kat === 'elbow_custom') {
+    const labelKustom = document.getElementById('ce-nama').value.trim();
+    const od = parseFloat(document.getElementById('ce-od').value) || 0;
+    const wt = parseFloat(document.getElementById('ce-wt').value) || 0;
+    const tipeR = document.getElementById('ce-tipe-r').value;
+    const qty = parseInt(document.getElementById('ce-qty').value) || 0;
+    const sisi = parseInt(document.getElementById('ce-sisi').value) || 1;
+
+    let radiusMm = 0;
+    let labelR = '';
+    if (tipeR === 'manual') {
+      radiusMm = parseFloat(document.getElementById('ce-r-manual').value) || 0;
+      labelR = `R=${radiusMm}mm`;
+    } else {
+      const mult = parseFloat(tipeR) || 1.5;
+      radiusMm = od * mult;
+      labelR = mult === 1.5 ? 'LR' : 'SR';
+    }
+
+    const panjangBusurM = (Math.PI / 2) * (radiusMm / 1000);
+    const kgPerM = od > wt ? (od - wt) * wt * 0.0246615 : 0;
+    const kelilingLuarM = Math.PI * (od / 1000);
+    const idMm = Math.max(0, od - (2 * wt));
+    const kelilingDalamM = Math.PI * (idMm / 1000);
+    const m2PerM = sisi === 2 ? (kelilingLuarM + kelilingDalamM) : kelilingLuarM;
+
+    beratKg = kgPerM * panjangBusurM * qty;
+    luasM2 = m2PerM * panjangBusurM * qty;
+
+    const namaDasar = labelKustom || `Elbow 90° ${labelR} Custom OD ${od}mm x t ${wt}mm`;
+    deskripsi = sisi === 2 ? `${namaDasar} (Ext+Int)` : namaDasar;
+    volTeks = `${qty} pcs`;
   } else {
     const idx = document.getElementById('ukuran').value;
     const item = DB[kat][idx];
