@@ -315,7 +315,7 @@
     </div>
   </div>
 
-   <script>
+    <script>
     function bukaModalHelp() {
       document.getElementById('modal-help').style.display = 'flex';
       pilihTabHelp('panduan');
@@ -399,8 +399,10 @@
       reader.readAsText(file);
     }
     function kirimSaranWA() {
-      const pesan = encodeURIComponent('Halo Admin SY Calc (v1.4.0), saya ingin memberi masukan / request fitur:');
-      window.open('https://wa.me' + pesan, '_blank');
+      const no = '6285278681050';
+      const teks = encodeURIComponent('Halo Admin SY Calc (v1.4.0), saya ingin memberi masukan / request fitur:');
+      const tujuan = 'https://whatsapp.com' + no + '&text=' + teks;
+      window.location.href = tujuan;
     }
   </script>
 
