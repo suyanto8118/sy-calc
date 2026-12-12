@@ -398,12 +398,14 @@
       };
       reader.readAsText(file);
     }
-    function kirimSaranWA() {
+           function kirimSaranWA() {
       const no = '6285278681050';
       const teks = encodeURIComponent('Halo Admin SY Calc (v1.4.0), saya ingin memberi masukan / request fitur:');
-      const tujuan = 'https://whatsapp.com' + no + '&text=' + teks;
+      const tujuan = 'https://api.whatsapp' + '.com/send?phone=' + no + '&text=' + teks;
       window.location.href = tujuan;
     }
+
+
   </script>
 
   <script src="database.js"></script>
